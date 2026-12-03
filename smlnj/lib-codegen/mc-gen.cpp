@@ -169,7 +169,15 @@ void MCGen::beginModule (llvm::Module *module)
 
 } // MCGen::beginModule
 
-void MCGen::endModule () { }
+void MCGen::endModule ()
+{
+  // the analysis results cached while optimizing the module refer to its functions,
+  // which are deleted with it; clear them, so that they are neither kept nor found
+  // for a later function that happens to have the same address
+    this->_fam.clear();
+    this->_mam.clear();
+
+} // MCGen::endModule
 
 void MCGen::optimize (llvm::Module *module)
 {
